@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leftover Recipe Generator 🍳</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- header -->
+    <header>
+        <h1><span>🍽️</span> Leftover Recipe Generator</h1>
+        <p>Tell me what you have and I'll tell you what to cook!</p>
+    </header>
+    <div class="container">
+        <!-- tip box -->
+        <div class="tip-box">
+            <strong>💡 How it works:</strong> Just type the ingredients you have at home — like leftover dal, 1 egg, some bread, vegetables, anything! I'll find recipes that use them. Green ingredients = you have them, Red = you might need to buy.
+        </div>
+        <!-- input section -->
+        <div class="input-section">
+            <h2>🛒 What do you have?</h2>
+            <div class="input-row">
+                <input 
+                    type="text" 
+                    id="ingredientInput" 
+                    placeholder="Type an ingredient... (eg: egg, tomato, rice)"
+                    autocomplete="off"
+                />
+                <button id="addBtn">+ Add</button>
+            </div>
+            <!-- autocomplete suggestions -->
+            <div id="suggestions"></div>
+            <!-- quick add common ingredients -->
+            <div class="quick-add">
+                <p>Quick add:</p>
+                <div class="quick-btns">
+                    <button class="quick-btn" data-ing="egg">🥚 Egg</button>
+                    <button class="quick-btn" data-ing="rice">🍚 Rice</button>
+                    <button class="quick-btn" data-ing="chapati">🫓 Chapati</button>
+                    <button class="quick-btn" data-ing="dal">🫘 Dal</button>
+                    <button class="quick-btn" data-ing="potato">🥔 Potato</button>
+                    <button class="quick-btn" data-ing="onion">🧅 Onion</button>
+                    <button class="quick-btn" data-ing="tomato">🍅 Tomato</button>
+                    <button class="quick-btn" data-ing="bread">🍞 Bread</button>
+                    <button class="quick-btn" data-ing="paneer">🧀 Paneer</button>
+                    <button class="quick-btn" data-ing="banana">🍌 Banana</button>
+                    <button class="quick-btn" data-ing="spinach">🥬 Spinach</button>
+                    <button class="quick-btn" data-ing="carrot">🥕 Carrot</button>
+                    <button class="quick-btn" data-ing="mushroom">🍄 Mushroom</button>
+                    <button class="quick-btn" data-ing="corn">🌽 Corn</button>
+                    <button class="quick-btn" data-ing="besan">🫙 Besan</button>
+                </div>
+            </div>
+            <!-- ingredient tags display -->
+            <div class="tags-area" style="margin-top: 15px;">
+                <p id="tagsLabel">Your ingredients will appear here 👇</p>
+                <div id="tagsContainer"></div>
+            </div>
+            <!-- action buttons -->
+            <div class="btn-row" style="margin-top: 15px;">
+                <button id="findBtn">🔍 Find Recipes!</button>
+                <button id="clearBtn">🗑️ Clear All</button>
+            </div>
+        </div>
+        <!-- results section (hidden at start) -->
+        <div class="results-section">
+            <h2>🍴 Found <span id="resultCount">0</span> recipes for you!</h2>
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+    <!-- footer -->
+    <footer>
+        <p>Made with ❤️ to reduce food waste | Leftover Recipe Generator</p>
+    </footer>
+    <!-- load recipes data first, then script -->
+    <script src="recipes.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
